@@ -1,3 +1,0 @@
-# The Realms Public Tool License:
-
-The Realms Public Tool License (TRPT-License) allows non-members and non-employees of The Realms to use lines-of-code, methods, graphical assets, sound effects, and music made by and for The Realms from projects publicly released by The Realms listed under this license in projects of their own, so long as they credit The Realms and link the original project repository or public page somewhere in a document labeled Credits, a Github README, or similarly published publicly available document available along with the project that uses content from a project under TRPT-License.
