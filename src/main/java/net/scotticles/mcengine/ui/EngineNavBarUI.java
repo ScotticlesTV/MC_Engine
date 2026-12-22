@@ -79,14 +79,14 @@ public class EngineNavBarUI {
             }
 
             // Interactions Tab
-            ImGui.beginDisabled();
+//            ImGui.beginDisabled();
             if (ImGui.beginMenu("Interactions")) {
                 if (ImGui.menuItem("Interactions Editor")) {
                     UIManager.showInteractionEditorUI.set(!UIManager.showInteractionEditorUI.get());
                 }
                 ImGui.endMenu();
             }
-            ImGui.endDisabled();
+//            ImGui.endDisabled();
 
 
 

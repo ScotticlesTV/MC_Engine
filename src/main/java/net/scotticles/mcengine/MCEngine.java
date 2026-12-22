@@ -2,6 +2,7 @@ package net.scotticles.mcengine;
 
 import net.fabricmc.api.ModInitializer;
 import net.scotticles.mcengine.commands.LightCommands;
+import net.scotticles.mcengine.interactions.InteractionsManager;
 import net.scotticles.mcengine.lights.LightsManager;
 import net.scotticles.mcengine.networking.common.C2S;
 import net.scotticles.mcengine.networking.common.S2C;
@@ -26,6 +27,8 @@ public class MCEngine implements ModInitializer {
 
 		// Load Region Systems
 		RegionsManager.regionsInit();
+
+		InteractionsManager.interactionsInit();
 
 		// Load Light Systems
 		LightsManager.lightDataInit();

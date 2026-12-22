@@ -11,7 +11,9 @@ import java.io.Reader;
 import java.io.Writer;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.util.ArrayList;
 import java.util.HashSet;
+import java.util.List;
 import java.util.Set;
 
 public class InteractionDataManager {
@@ -24,7 +26,7 @@ public class InteractionDataManager {
     }
 
     // Save Interactions To A JSON File
-    public static void save(Set<InteractionData> interactions, MinecraftServer server) {
+    public static void save(List<InteractionData> interactions, MinecraftServer server) {
         InteractionsDataSave save = new InteractionsDataSave();
 
         for (InteractionData interactionData : interactions) {
@@ -35,6 +37,7 @@ public class InteractionDataManager {
                     interactionData.interactionX,
                     interactionData.interactionY,
                     interactionData.interactionZ,
+                    interactionData.interactionPrompt,
                     interactionData.interactionCommands
             ));
         }
@@ -53,11 +56,11 @@ public class InteractionDataManager {
 
 
     // Load Interactions From A JSON File
-    public static Set<InteractionData> load(MinecraftServer server) {
+    public static List<InteractionData> load(MinecraftServer server) {
         Path saveFile = getSaveFile(server);
 
 
-        Set<InteractionData> interactions = new HashSet<>();
+        List<InteractionData> interactions = new ArrayList<>();
 
         if (!Files.exists(saveFile)) {
             return interactions;

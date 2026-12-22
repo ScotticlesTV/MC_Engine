@@ -7,6 +7,8 @@ import net.minecraft.client.network.ClientPlayerEntity;
 import net.minecraft.sound.SoundEvent;
 import net.minecraft.util.Identifier;
 import net.scotticles.mcengine.console.ConsoleManager;
+import net.scotticles.mcengine.interactions.InteractionsManager;
+import net.scotticles.mcengine.interactions.interactiondatasaving.InteractionData;
 import net.scotticles.mcengine.lights.LightsManager;
 import net.scotticles.mcengine.lights.lightdata.MCEAreaLightData;
 import net.scotticles.mcengine.lights.lightdata.MCEDirectionalLightData;
@@ -15,6 +17,7 @@ import net.scotticles.mcengine.lights.lightdata.MCESpotLightData;
 import net.scotticles.mcengine.networking.console.SendMessagePayload;
 import net.scotticles.mcengine.networking.editor.payloads.OpenEditorUIPayload;
 import net.scotticles.mcengine.networking.gamerules.payloads.SyncGamerulesDataPayload;
+import net.scotticles.mcengine.networking.interactions.payloads.SyncInteractionsDataPayload;
 import net.scotticles.mcengine.networking.lights.payloads.lightprofiles.SyncLightProfileEditorPayload;
 import net.scotticles.mcengine.networking.lights.payloads.lights.SyncLightDataPayload;
 import net.scotticles.mcengine.networking.regions.payloads.RegionSoundStatePayload;
@@ -165,7 +168,17 @@ public class ClientReceiving {
                 }
             });
         });
+
+
+        // Client Receiver For Sync Interactions Data Payloads
+        ClientPlayNetworking.registerGlobalReceiver(SyncInteractionsDataPayload.ID, (payload, context) -> {
+            List<InteractionData> synchronizedSet = payload.interactions();
+
+            context.client().execute(() -> {
+                // Clear The Current Local Regions Set And Replace It With The One From The Server
+                InteractionsManager.activeInteractions.clear();
+                InteractionsManager.activeInteractions.addAll(synchronizedSet);
+            });
+        });
     }
-
-
 }

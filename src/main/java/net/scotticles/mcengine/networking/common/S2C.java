@@ -5,11 +5,13 @@ import net.fabricmc.fabric.api.networking.v1.ServerPlayConnectionEvents;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
 import net.minecraft.server.network.ServerPlayerEntity;
 import net.minecraft.world.GameRules;
+import net.scotticles.mcengine.interactions.InteractionsManager;
 import net.scotticles.mcengine.lights.LightsManager;
 import net.scotticles.mcengine.lights.lightdata.*;
 import net.scotticles.mcengine.networking.console.SendMessagePayload;
 import net.scotticles.mcengine.networking.editor.payloads.OpenEditorUIPayload;
 import net.scotticles.mcengine.networking.gamerules.payloads.SyncGamerulesDataPayload;
+import net.scotticles.mcengine.networking.interactions.payloads.SyncInteractionsDataPayload;
 import net.scotticles.mcengine.networking.lights.payloads.lightprofiles.SyncLightProfileEditorPayload;
 import net.scotticles.mcengine.networking.lights.payloads.lights.SyncLightDataPayload;
 import net.scotticles.mcengine.networking.regions.payloads.RegionSoundStatePayload;
@@ -40,6 +42,8 @@ public class S2C {
         PayloadTypeRegistry.playS2C().register(SendMessagePayload.TYPE, SendMessagePayload.CODEC);
 
         PayloadTypeRegistry.playS2C().register(SyncSoundSettingsPayload.TYPE, SyncSoundSettingsPayload.CODEC);
+
+        PayloadTypeRegistry.playS2C().register(SyncInteractionsDataPayload.ID, SyncInteractionsDataPayload.CODEC);
     }
 
     // Register Actions To Give The Player Server Side Data When They Join The Server
@@ -49,7 +53,7 @@ public class S2C {
             // Get Joined Player
             ServerPlayerEntity player = handler.player;
 
-            //Sync Gamerules
+            // Sync Gamerules
             GameRules gameRules = server.getGameRules();
 
             ServerPlayNetworking.send(player, new SyncGamerulesDataPayload(
@@ -67,11 +71,11 @@ public class S2C {
                     gameRules.get(GameRules.SHOW_DEATH_MESSAGES).get()
             ));
 
-            //Sync Regions
+            // Sync Regions
             ServerPlayNetworking.send(player, new SyncRadialRegionsDataPayload(RegionsManager.activeRadialRegions));
             ServerPlayNetworking.send(player, new SyncLinearRegionsDataPayload(RegionsManager.activeLinearRegions));
 
-            //Sync Lights
+            // Sync Lights
             ServerPlayNetworking.send(player, new SyncLightDataPayload(LightsManager.activeAreaLights, LightsManager.activePointLights, LightsManager.activeDirectionalLights, LightsManager.activeSpotLights));
 
             // Sync LP Editor
@@ -79,6 +83,9 @@ public class S2C {
 
             // Sync Sound Settings
             ServerPlayNetworking.send(player, new SyncSoundSettingsPayload(MCEngineServerSettings.playVanillaMusic));
+
+            // Sync Interactions
+            ServerPlayNetworking.send(player, new SyncInteractionsDataPayload(InteractionsManager.activeInteractions));
         });
     }
 }

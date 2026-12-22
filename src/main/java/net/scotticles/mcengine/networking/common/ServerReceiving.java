@@ -8,6 +8,9 @@ import net.minecraft.world.GameRules;
 import net.minecraft.world.World;
 import net.minecraft.world.level.ServerWorldProperties;
 import net.scotticles.mcengine.console.ConsoleManager;
+import net.scotticles.mcengine.interactions.InteractionsManager;
+import net.scotticles.mcengine.interactions.interactiondatasaving.InteractionData;
+import net.scotticles.mcengine.interactions.interactiondatasaving.InteractionDataManager;
 import net.scotticles.mcengine.lights.LightDataManager;
 import net.scotticles.mcengine.lights.LightsManager;
 import net.scotticles.mcengine.lights.lightdata.MCEAreaLightData;
@@ -17,6 +20,7 @@ import net.scotticles.mcengine.lights.lightdata.MCESpotLightData;
 import net.scotticles.mcengine.networking.editor.payloads.CheckEditorUIPermsPayload;
 import net.scotticles.mcengine.networking.editor.payloads.OpenEditorUIPayload;
 import net.scotticles.mcengine.networking.gamerules.payloads.SyncGamerulesDataPayload;
+import net.scotticles.mcengine.networking.interactions.payloads.SyncInteractionsDataPayload;
 import net.scotticles.mcengine.networking.lights.payloads.LoadLightsDataPayload;
 import net.scotticles.mcengine.networking.lights.payloads.SaveLightsDataPayload;
 import net.scotticles.mcengine.networking.lights.payloads.lightprofiles.DeleteLightProfilePayload;
@@ -290,7 +294,27 @@ public class ServerReceiving {
                 }
             });
         });
+
+        // Server SyncInteractionsDataPayload Receiver
+        ServerPlayNetworking.registerGlobalReceiver(SyncInteractionsDataPayload.ID, (payload, context) -> {
+
+            // Set The Updated Region Data Acquired From The Client To a Local Variable To Be Reused
+            List<InteractionData> updatedInteractions = payload.interactions();
+
+            context.server().execute(() -> {
+                // Overwrite The Server's Region Data With The Updated Region Data From The Client
+                InteractionsManager.activeInteractions.clear();
+                InteractionsManager.activeInteractions.addAll(updatedInteractions);
+
+                // Save The Updated Region Data To The Server's File
+                InteractionDataManager.save(InteractionsManager.activeInteractions, context.server());
+
+                // Sync The Updated Region Data To All Players On The Server
+                SyncInteractionsDataPayload syncPayload = new SyncInteractionsDataPayload(InteractionsManager.activeInteractions);
+                for (net.minecraft.server.network.ServerPlayerEntity player : context.server().getPlayerManager().getPlayerList()) {
+                    ServerPlayNetworking.send(player, syncPayload);
+                }
+            });
+        });
     }
-
-
 }

@@ -3,6 +3,7 @@ package net.scotticles.mcengine.networking.common;
 import net.fabricmc.fabric.api.networking.v1.PayloadTypeRegistry;
 import net.scotticles.mcengine.networking.editor.payloads.CheckEditorUIPermsPayload;
 import net.scotticles.mcengine.networking.gamerules.payloads.SyncGamerulesDataPayload;
+import net.scotticles.mcengine.networking.interactions.payloads.SyncInteractionsDataPayload;
 import net.scotticles.mcengine.networking.lights.payloads.*;
 import net.scotticles.mcengine.networking.lights.payloads.lightprofiles.DeleteLightProfilePayload;
 import net.scotticles.mcengine.networking.lights.payloads.lights.SyncLightDataPayload;
@@ -36,5 +37,7 @@ public class C2S {
         PayloadTypeRegistry.playC2S().register(DeleteLightProfilePayload.TYPE, DeleteLightProfilePayload.CODEC);
 
         PayloadTypeRegistry.playC2S().register(SyncSoundSettingsPayload.TYPE, SyncSoundSettingsPayload.CODEC);
+
+        PayloadTypeRegistry.playC2S().register(SyncInteractionsDataPayload.ID, SyncInteractionsDataPayload.CODEC);
     }
 }

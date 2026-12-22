@@ -23,7 +23,8 @@ public class LightCommands {
                             builder.suggest("load");
                             return builder.buildFuture();
                         })
-                            .then(CommandManager.argument("profile_name", StringArgumentType.word())                                        .executes(context -> {
+                            .then(CommandManager.argument("profile_name", StringArgumentType.word())
+                                .executes(context -> {
                                 // Get the argument values as variables.
                                 String action = StringArgumentType.getString(context, "action");
                                 String profileName = StringArgumentType.getString(context, "profile_name");

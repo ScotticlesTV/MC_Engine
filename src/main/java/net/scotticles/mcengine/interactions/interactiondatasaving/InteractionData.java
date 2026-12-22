@@ -13,9 +13,10 @@ public class InteractionData {
     public UUID interactionUuid;
     public String interactionName;
     public boolean interactionEnabled;
-    public int interactionX;
-    public int interactionY;
-    public int interactionZ;
+    public float interactionX;
+    public float interactionY;
+    public float interactionZ;
+    public String interactionPrompt;
     public List<String> interactionCommands;
 
     // Codecs For Region Enter, Exit, And UUID Sets
@@ -32,9 +33,10 @@ public class InteractionData {
                 buf.writeUuid(value.interactionUuid);
                 buf.writeString(value.interactionName);
                 buf.writeBoolean(value.interactionEnabled);
-                buf.writeInt(value.interactionX);
-                buf.writeInt(value.interactionY);
-                buf.writeInt(value.interactionZ);
+                buf.writeFloat(value.interactionX);
+                buf.writeFloat(value.interactionY);
+                buf.writeFloat(value.interactionZ);
+                buf.writeString(value.interactionPrompt);
                 STRING_LIST_CODEC.encode(buf, value.interactionCommands);
             },
             // Packet Decoder
@@ -42,26 +44,28 @@ public class InteractionData {
                 UUID uuid = buf.readUuid();
                 String name = buf.readString();
                 boolean enabled = buf.readBoolean();
-                int x = buf.readInt();
-                int y = buf.readInt();
-                int z = buf.readInt();
+                float x = buf.readFloat();
+                float y = buf.readFloat();
+                float z = buf.readFloat();
+                String prompt = buf.readString();
                 List<String> commands = STRING_LIST_CODEC.decode(buf);
 
-                return new InteractionData(uuid, name, enabled, x, y, z, commands);
+                return new InteractionData(uuid, name, enabled, x, y, z, prompt, commands);
             }
     );
 
-    public InteractionData(UUID interactionUuid, String interactionName, boolean interactionEnabled, int interactionX, int interactionY, int interactionZ, List<String> interactionCommands) {
+    public InteractionData(UUID interactionUuid, String interactionName, boolean interactionEnabled, float interactionX, float interactionY, float interactionZ, String interactionPrompt, List<String> interactionCommands) {
         this.interactionUuid = interactionUuid;
         this.interactionName = interactionName;
         this.interactionEnabled = interactionEnabled;
         this.interactionX = interactionX;
         this.interactionY = interactionY;
         this.interactionZ = interactionZ;
+        this.interactionPrompt = interactionPrompt;
         this.interactionCommands = new ArrayList<>(interactionCommands);
     }
 
     public InteractionData toInteractionsData() {
-        return new InteractionData(interactionUuid, interactionName, interactionEnabled, interactionX, interactionY, interactionZ, new ArrayList<>(interactionCommands));
+        return new InteractionData(interactionUuid, interactionName, interactionEnabled, interactionX, interactionY, interactionZ, interactionPrompt, new ArrayList<>(interactionCommands));
     }
 }

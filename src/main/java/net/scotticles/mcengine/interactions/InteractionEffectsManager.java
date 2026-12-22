@@ -5,13 +5,14 @@ import net.minecraft.server.network.ServerPlayerEntity;
 import net.minecraft.world.World;
 import net.scotticles.mcengine.interactions.interactiondatasaving.InteractionData;
 
+import java.util.List;
 import java.util.Set;
 import java.util.UUID;
 
 public class InteractionEffectsManager {
 
     //Initiate Interactions Functionality
-    public static void interactionEffectsInit(Set<InteractionData> interactions) {
+    public static void interactionEffectsInit(List<InteractionData> interactions) {
         ServerTickEvents.END_SERVER_TICK.register((server) -> {
             for (ServerPlayerEntity player : server.getPlayerManager().getPlayerList()) {
                 // Get The Player's UUID To More Easily Track Them

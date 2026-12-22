@@ -5,14 +5,11 @@ import net.minecraft.server.MinecraftServer;
 import net.scotticles.mcengine.interactions.interactiondatasaving.InteractionData;
 import net.scotticles.mcengine.interactions.interactiondatasaving.InteractionDataManager;
 
-import java.util.HashSet;
-import java.util.List;
-import java.util.Set;
-import java.util.UUID;
+import java.util.*;
 
 public class InteractionsManager {
 
-    public static final Set<InteractionData> activeInteractions = new HashSet<>();
+    public static final List<InteractionData> activeInteractions = new ArrayList<>();
 
     public static void interactionsInit() {
         // Load Interactions Data On Server Start
@@ -40,18 +37,14 @@ public class InteractionsManager {
     }
 
     // Add A New Interaction
-    public static void addInteraction(UUID interactionUuid, String interactionName, boolean interactionEnabled, int interactionX, int interactionY, int interactionZ, List<String> interactionCommands) {
-        InteractionData interactionData = new InteractionData(interactionUuid, interactionName, interactionEnabled, interactionX, interactionY, interactionZ, interactionCommands);
+    public static void addInteraction(UUID interactionUuid, String interactionName, boolean interactionEnabled, float interactionX, float interactionY, float interactionZ, String interactionPrompt, List<String> interactionCommands) {
+        InteractionData interactionData = new InteractionData(interactionUuid, interactionName, interactionEnabled, interactionX, interactionY, interactionZ, interactionPrompt, interactionCommands);
 
         activeInteractions.add(interactionData);
-        // Needs the Minecraft Server to save
-        // InteractionDataManager.save(activeInteractions);
     }
 
     //Clear All Existing Interactions
     public static void clearInteractions() {
         activeInteractions.clear();
-        // Needs the Minecraft Server to save
-        // InteractionDataManager.save(activeInteractions);
     }
 }

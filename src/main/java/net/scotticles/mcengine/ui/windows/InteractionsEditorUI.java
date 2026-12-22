@@ -2,6 +2,7 @@ package net.scotticles.mcengine.ui.windows;
 
 import foundry.imgui.api.ImGuiMC;
 import imgui.ImGui;
+import imgui.type.ImFloat;
 import imgui.type.ImInt;
 import imgui.type.ImString;
 import net.minecraft.client.MinecraftClient;
@@ -16,9 +17,10 @@ import java.util.UUID;
 
 public class InteractionsEditorUI {
     static ImString imInteractionName = new ImString("Interaction", 256);
-    static ImInt imInteractionX = new ImInt(0);
-    static ImInt imInteractionY = new ImInt(0);
-    static ImInt imInteractionZ = new ImInt(0);
+    static ImFloat imInteractionX = new ImFloat(0);
+    static ImFloat imInteractionY = new ImFloat(0);
+    static ImFloat imInteractionZ = new ImFloat(0);
+    static ImString imInteractionPrompt = new ImString("Press <Interact Key> To Interact", 256);
 
     public static void showInteractionEditorUI() {
         try (ImGuiMC.ActiveContext ctx = ImGuiMC.withImGui()) {
@@ -38,7 +40,7 @@ public class InteractionsEditorUI {
                         Vec3d playerPos = player.getPos();
                         UUID uuid = UUID.randomUUID();
                         InteractionsManager.addInteraction(uuid, "Interaction", true,
-                                (int) playerPos.getX(), (int) playerPos.getY(), (int) playerPos.getZ(),
+                                (float) playerPos.getX(), (float) playerPos.getY(), (float) playerPos.getZ(), "Press <Interact Key> To Interact",
                                 new ArrayList<>());
                         // Trigger Sync
                         shouldSyncNetwork = true;
@@ -52,7 +54,8 @@ public class InteractionsEditorUI {
                     imInteractionName.set(interactionData.interactionName);
                     imInteractionX.set(interactionData.interactionX);
                     imInteractionY.set(interactionData.interactionY);
-                    imInteractionY.set(interactionData.interactionZ);
+                    imInteractionZ.set(interactionData.interactionZ);
+                    imInteractionPrompt.set(interactionData.interactionPrompt);
 
                     if (interactionData.interactionEnabled) {
                         ImGui.pushID(index);
@@ -73,7 +76,7 @@ public class InteractionsEditorUI {
                             }
 
                             ImGui.text("Interaction X: "); ImGui.sameLine();
-                            if (ImGui.inputInt("##Interaction X: ", imInteractionX)) {
+                            if (ImGui.inputFloat("##Interaction X: ", imInteractionX)) {
                                 interactionData.interactionX = imInteractionX.get();
                             }
                             if (ImGui.isItemDeactivatedAfterEdit()) {
@@ -81,7 +84,7 @@ public class InteractionsEditorUI {
                             }
 
                             ImGui.text("Interaction Y: "); ImGui.sameLine();
-                            if (ImGui.inputInt("##Interaction Y: ", imInteractionY)) {
+                            if (ImGui.inputFloat("##Interaction Y: ", imInteractionY)) {
                                 interactionData.interactionY = imInteractionY.get();
                             }
                             if (ImGui.isItemDeactivatedAfterEdit()) {
@@ -89,8 +92,16 @@ public class InteractionsEditorUI {
                             }
 
                             ImGui.text("Interaction Z: "); ImGui.sameLine();
-                            if (ImGui.inputInt("##Interaction Z: ", imInteractionZ)) {
+                            if (ImGui.inputFloat("##Interaction Z: ", imInteractionZ)) {
                                 interactionData.interactionZ = imInteractionZ.get();
+                            }
+                            if (ImGui.isItemDeactivatedAfterEdit()) {
+                                shouldSyncNetwork = true;
+                            }
+
+                            ImGui.text("Interaction Prompt: "); ImGui.sameLine();
+                            if (ImGui.inputText("##Interaction Prompt: ", imInteractionPrompt)) {
+                                interactionData.interactionPrompt = imInteractionPrompt.get();
                             }
                             if (ImGui.isItemDeactivatedAfterEdit()) {
                                 shouldSyncNetwork = true;
@@ -100,9 +111,9 @@ public class InteractionsEditorUI {
                                 ClientPlayerEntity player = MinecraftClient.getInstance().player;
                                 if (player != null) {
                                     Vec3d playerPos = player.getPos();
-                                    interactionData.interactionX = (int) playerPos.getX();
-                                    interactionData.interactionY = (int) playerPos.getY();
-                                    interactionData.interactionZ = (int) playerPos.getZ();
+                                    interactionData.interactionX = (float) playerPos.getX();
+                                    interactionData.interactionY = (float) playerPos.getY();
+                                    interactionData.interactionZ = (float) playerPos.getZ();
                                     shouldSyncNetwork = true;
                                 }
                             }
@@ -157,7 +168,7 @@ public class InteractionsEditorUI {
                         Vec3d playerPos = player.getPos();
                         UUID uuid = UUID.randomUUID();
                         InteractionsManager.addInteraction(uuid, "Interaction", false,
-                                (int) playerPos.getX(), (int) playerPos.getY(), (int) playerPos.getZ(),
+                                (int) playerPos.getX(), (int) playerPos.getY(), (int) playerPos.getZ(), "Press <Interact Key> To Interact",
                                 new ArrayList<>());
                         // Trigger Sync
                         shouldSyncNetwork = true;
@@ -171,7 +182,8 @@ public class InteractionsEditorUI {
                     imInteractionName.set(interactionData.interactionName);
                     imInteractionX.set(interactionData.interactionX);
                     imInteractionY.set(interactionData.interactionY);
-                    imInteractionY.set(interactionData.interactionZ);
+                    imInteractionZ.set(interactionData.interactionZ);
+                    imInteractionPrompt.set(interactionData.interactionPrompt);
 
                     if (!interactionData.interactionEnabled) {
                         ImGui.pushID(index);
@@ -192,7 +204,7 @@ public class InteractionsEditorUI {
                             }
 
                             ImGui.text("Interaction X: "); ImGui.sameLine();
-                            if (ImGui.inputInt("##Interaction X: ", imInteractionX)) {
+                            if (ImGui.inputFloat("##Interaction X: ", imInteractionX)) {
                                 interactionData.interactionX = imInteractionX.get();
                             }
                             if (ImGui.isItemDeactivatedAfterEdit()) {
@@ -200,7 +212,7 @@ public class InteractionsEditorUI {
                             }
 
                             ImGui.text("Interaction Y: "); ImGui.sameLine();
-                            if (ImGui.inputInt("##Interaction Y: ", imInteractionY)) {
+                            if (ImGui.inputFloat("##Interaction Y: ", imInteractionY)) {
                                 interactionData.interactionY = imInteractionY.get();
                             }
                             if (ImGui.isItemDeactivatedAfterEdit()) {
@@ -208,8 +220,16 @@ public class InteractionsEditorUI {
                             }
 
                             ImGui.text("Interaction Z: "); ImGui.sameLine();
-                            if (ImGui.inputInt("##Interaction Z: ", imInteractionZ)) {
+                            if (ImGui.inputFloat("##Interaction Z: ", imInteractionZ)) {
                                 interactionData.interactionZ = imInteractionZ.get();
+                            }
+                            if (ImGui.isItemDeactivatedAfterEdit()) {
+                                shouldSyncNetwork = true;
+                            }
+
+                            ImGui.text("Interaction Prompt: "); ImGui.sameLine();
+                            if (ImGui.inputText("##Interaction Prompt: ", imInteractionPrompt)) {
+                                interactionData.interactionPrompt = imInteractionPrompt.get();
                             }
                             if (ImGui.isItemDeactivatedAfterEdit()) {
                                 shouldSyncNetwork = true;
@@ -219,9 +239,9 @@ public class InteractionsEditorUI {
                                 ClientPlayerEntity player = MinecraftClient.getInstance().player;
                                 if (player != null) {
                                     Vec3d playerPos = player.getPos();
-                                    interactionData.interactionX = (int) playerPos.getX();
-                                    interactionData.interactionY = (int) playerPos.getY();
-                                    interactionData.interactionZ = (int) playerPos.getZ();
+                                    interactionData.interactionX = (float) playerPos.getX();
+                                    interactionData.interactionY = (float) playerPos.getY();
+                                    interactionData.interactionZ = (float) playerPos.getZ();
                                     shouldSyncNetwork = true;
                                 }
                             }
