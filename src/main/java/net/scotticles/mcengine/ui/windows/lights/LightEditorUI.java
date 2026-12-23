@@ -721,6 +721,7 @@ public class LightEditorUI {
             if (ImGui.beginTabItem("Mass Light Editing")) {
                 if (ImGui.button("Delete All Lights")) {
                     LightsManager.clearLights();
+                    shouldSyncNetwork = true;
                 }
                 ImGui.endTabItem();
             }
